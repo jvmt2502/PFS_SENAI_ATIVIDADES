@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - TechHub</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="login-page">
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-rocket"></i> TechHub
+            </a>
+            <a href="index.html" class="btn btn-outline-light btn-sm">
+                <i class="fas fa-home"></i> Voltar ao Site
+            </a>
+        </div>
+    </nav>
+
+    <!-- Login Section -->
+    <section class="login-section">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-5 col-md-7">
+                    <div class="login-card">
+                        <div class="text-center mb-4">
+                            <div class="login-icon">
+                                <i class="fas fa-user-circle"></i>
+                            </div>
+                            <h2 class="mt-3">Bem-vindo de volta!</h2>
+                            <p class="text-muted">Faça login para continuar</p>
+                        </div>
+
+                        <!-- Login Form -->
+                        <form id="loginForm">
+                            <div class="mb-3">
+                                <label for="email" class="form-label">
+                                    <i class="fas fa-envelope"></i> E-mail
+                                </label>
+                                <input type="email" class="form-control" id="email" placeholder="seu@email.com" required>
+                                <div class="invalid-feedback">
+                                    Por favor, insira um e-mail válido.
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="password" class="form-label">
+                                    <i class="fas fa-lock"></i> Senha
+                                </label>
+                                <div class="password-input-wrapper">
+                                    <input type="password" class="form-control" id="password" placeholder="Digite sua senha" required>
+                                    <button type="button" class="password-toggle" onclick="togglePassword()">
+                                        <i class="fas fa-eye" id="toggleIcon"></i>
+                                    </button>
+                                </div>
+                                <div class="invalid-feedback">
+                                    A senha deve ter no mínimo 6 caracteres.
+                                </div>
+                            </div>
+
+                            <div class="mb-3 form-check">
+                                <input type="checkbox" class="form-check-input" id="rememberMe">
+                                <label class="form-check-label" for="rememberMe">
+                                    Lembrar-me
+                                </label>
+                                <a href="#" class="float-end text-decoration-none" onclick="showForgotPassword()">
+                                    Esqueceu a senha?
+                                </a>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary w-100 mb-3">
+                                <i class="fas fa-sign-in-alt"></i> Entrar
+                            </button>
+
+                            <div class="divider">
+                                <span>OU</span>
+                            </div>
+
+                            <button type="button" class="btn btn-outline-danger w-100 mb-2" onclick="socialLogin('Google')">
+                                <i class="fab fa-google"></i> Continuar com Google
+                            </button>
+
+                            <button type="button" class="btn btn-outline-primary w-100 mb-2" onclick="socialLogin('Facebook')">
+                                <i class="fab fa-facebook"></i> Continuar com Facebook
+                            </button>
+
+                            <button type="button" class="btn btn-outline-dark w-100" onclick="socialLogin('GitHub')">
+                                <i class="fab fa-github"></i> Continuar com GitHub
+                            </button>
+                        </form>
+
+                        <div class="text-center mt-4">
+                            <p class="text-muted">
+                                Não tem uma conta? 
+                                <a href="#" class="text-decoration-none" onclick="showRegister()">
+                                    Cadastre-se
+                                </a>
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Register Card (Hidden by default) -->
+                    <div class="login-card" id="registerCard" style="display: none;">
+                        <div class="text-center mb-4">
+                            <div class="login-icon">
+                                <i class="fas fa-user-plus"></i>
+                            </div>
+                            <h2 class="mt-3">Criar Conta</h2>
+                            <p class="text-muted">Preencha os dados para se cadastrar</p>
+                        </div>
+
+                        <form id="registerForm">
+                            <div class="mb-3">
+                                <label for="regName" class="form-label">
+                                    <i class="fas fa-user"></i> Nome Completo
+                                </label>
+                                <input type="text" class="form-control" id="regName" placeholder="Seu nome completo" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="regEmail" class="form-label">
+                                    <i class="fas fa-envelope"></i> E-mail
+                                </label>
+                                <input type="email" class="form-control" id="regEmail" placeholder="seu@email.com" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="regPassword" class="form-label">
+                                    <i class="fas fa-lock"></i> Senha
+                                </label>
+                                <input type="password" class="form-control" id="regPassword" placeholder="Mínimo 6 caracteres" required>
+                                <div class="password-strength" id="passwordStrength"></div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="regConfirmPassword" class="form-label">
+                                    <i class="fas fa-lock"></i> Confirmar Senha
+                                </label>
+                                <input type="password" class="form-control" id="regConfirmPassword" placeholder="Digite a senha novamente" required>
+                            </div>
+
+                            <div class="mb-3 form-check">
+                                <input type="checkbox" class="form-check-input" id="acceptTerms" required>
+                                <label class="form-check-label" for="acceptTerms">
+                                    Aceito os <a href="#" class="text-decoration-none">termos de uso</a>
+                                </label>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary w-100">
+                                <i class="fas fa-user-plus"></i> Criar Conta
+                            </button>
+                        </form>
+
+                        <div class="text-center mt-4">
+                            <p class="text-muted">
+                                Já tem uma conta? 
+                                <a href="#" class="text-decoration-none" onclick="showLogin()">
+                                    Fazer Login
+                                </a>
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Forgot Password Card (Hidden by default) -->
+                    <div class="login-card" id="forgotCard" style="display: none;">
+                        <div class="text-center mb-4">
+                            <div class="login-icon">
+                                <i class="fas fa-key"></i>
+                            </div>
+                            <h2 class="mt-3">Recuperar Senha</h2>
+                            <p class="text-muted">Digite seu e-mail para receber instruções</p>
+                        </div>
+
+                        <form id="forgotForm">
+                            <div class="mb-3">
+                                <label for="forgotEmail" class="form-label">
+                                    <i class="fas fa-envelope"></i> E-mail
+                                </label>
+                                <input type="email" class="form-control" id="forgotEmail" placeholder="seu@email.com" required>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary w-100 mb-3">
+                                <i class="fas fa-paper-plane"></i> Enviar Instruções
+                            </button>
+
+                            <button type="button" class="btn btn-outline-secondary w-100" onclick="showLogin()">
+                                <i class="fas fa-arrow-left"></i> Voltar ao Login
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Particles Background -->
+    <div class="particles-bg"></div>
+
+    <!-- Toast Notification -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+        <div id="loginToast" class="toast" role="alert">
+            <div class="toast-header">
+                <i class="fas fa-bell me-2 text-primary"></i>
+                <strong class="me-auto">TechHub</strong>
+                <small>agora</small>
+                <button type="button" class="btn-close" data-bs-dismiss="toast"></button>
+            </div>
+            <div class="toast-body" id="loginToastMessage">
+                Mensagem de notificação
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+</html>
